@@ -7,7 +7,7 @@ import Nav from "./Nav"
 import Reg from "./Reg"
 import User from "./User"
 import Ct from "./Ct"
-
+import './App.css'
 const App = () => {
   let [state,setSate]=useState({"name":"","role":"","_id":""})
   let updstate=(obj)=>{
