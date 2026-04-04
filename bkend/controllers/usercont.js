@@ -52,4 +52,35 @@ let login=async(req,res)=>{
     }
 }
 
-module.exports={login,reg}
+let getuser=async(req,res)=>{
+    try
+    {
+        
+        let data=await rm.findById(req.params.uid)
+        
+        res.json(data)
+
+    }
+    catch
+    {
+        res.json({"msg":"error in search"})
+    }
+}
+
+let getusers=async(req,res)=>{
+    try
+    {
+        
+        let data=await rm.find({"role":"user"})
+        
+        res.json(data)
+
+    }
+    catch
+    {
+        res.json({"msg":"error in search"})
+    }
+}
+
+
+module.exports={login,reg,getuser,getusers}
