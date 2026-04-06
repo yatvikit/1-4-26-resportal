@@ -81,6 +81,29 @@ let getusers=async(req,res)=>{
         res.json({"msg":"error in search"})
     }
 }
+let upd=async(req,res)=>{
+    try
+    {
+        await rm.findByIdAndUpdate({"_id":req.body._id},req.body)
+        res.json({"msg":"updated"})
 
+    }
+    catch
+    {
+       res.json({"msg":"error in updation"}) 
+    }
+}
+let del=async(req,res)=>{
+    try
+    {
+        await rm.findByIdAndDelete(req.params.id)
+        res.json({"msg":"deleted"})
 
-module.exports={login,reg,getuser,getusers}
+    }
+    catch
+    {
+       res.json({"msg":"error in del"})  
+    }
+}
+
+module.exports={login,reg,getuser,getusers,upd,del}

@@ -7,6 +7,7 @@ import Nav from "./Nav"
 import Reg from "./Reg"
 import User from "./User"
 import Ct from "./Ct"
+import Upd from "./Upd"
 import './App.css'
 const App = () => {
   let [state,setSate]=useState({"name":"","role":"","_id":""})
@@ -24,6 +25,7 @@ const App = () => {
       <Route path="/user" element={<User/>}/>
       <Route path="/admin" element={<Admin/>}/>
       <Route path="/logout" element={<Logout/>}/>
+      <Route path="/upd/:id" element={<Upd/>}/>
     </Routes>
     </Ct.Provider>
     </BrowserRouter>

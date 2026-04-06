@@ -1,14 +1,23 @@
 import axios from "axios"
 import { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
 
 const Admin = () => {
   let [data,setData]=useState([])
+  let [f,setF]=useState(true)
   useEffect(()=>{
     axios.get("http://localhost:5000/getusers").then((res)=>{
       setData(res.data)
     })
 
-  },[])
+  },[f])
+  let del=(id)=>{
+    axios.delete(`http://localhost:5000/del/${id}`).then(()=>{
+      setF(!f)
+
+    })
+
+  }
   return (
     <div>
       <table border={1}>
@@ -22,8 +31,8 @@ const Admin = () => {
               <td>{std.phno}</td>
               <td>{std.gen}</td>
               <td>{std.marks==undefined?"pending...":std.marks}</td>
-              <td><button>UpdateMarks</button></td>
-              <td><button>Delete</button></td>
+              <td><button><Link to={`/upd/${std._id}`}>Edit</Link></button></td>
+              <td><button onClick={()=>del(std._id)}>Delete</button></td>
             </tr>)
           })
         }
